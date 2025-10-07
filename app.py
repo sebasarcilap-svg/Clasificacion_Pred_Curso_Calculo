@@ -24,10 +24,9 @@ examen = st.number_input("Examen_admisión_Universidad", value=0.0, step=0.1, fo
 if st.button("Predecir"):
     # OHE(Felder)
     felder_ohe = enc.transform([[felder]])
-    ohe_df = pd.DataFrame(
-        felder_ohe.toarray(), 
-        columns=enc.get_feature_names_out(["Felder"])
-    )
+    ohe_array = felder_ohe.toarray() if hasattr(felder_ohe, "toarray") else felder_ohe
+    ohe_df = pd.DataFrame(ohe_array, columns=enc.get_feature_names_out(["Felder"]))
+
 
     # MinMaxScaler(Examen)
     examen_scaled = scaler.transform(np.array([[examen]]))
